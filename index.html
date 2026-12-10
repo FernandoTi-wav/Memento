@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e22">
+  <meta name="description" content="Memento: central privada para guardar pedidos e acompanhar projetos de sites.">
+  <title>Memento — Central de projetos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" aria-label="Memento">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a264ff"/><stop offset="1" stop-color="#2879ff"/></linearGradient></defs><path fill="url(#logoGradient)" d="M3 5 24 18 45 5v38L32 35V24l-8 5-8-5v11L3 43z"/></svg>
+        <span>MEMENTO</span>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="overview"><span data-icon="home"></span>Visão geral</button>
+        <button class="nav-item" data-view="projects"><span data-icon="layers"></span>Projetos</button>
+        <button class="nav-item" data-view="ideas"><span data-icon="bulb"></span>Ideias</button>
+        <button class="nav-item" data-view="calendar"><span data-icon="calendar"></span>Calendário</button>
+      </nav>
+      <div class="sidebar-foot"><span class="privacy-dot"></span> Espaço privado <span class="foot-sub">Seus dados ficam neste navegador.</span></div>
+      <div class="sidebar-glow" aria-hidden="true"></div>
+    </aside>
+    <div class="mobile-topbar"><button class="icon-button menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button><div class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mobileLogoGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a264ff"/><stop offset="1" stop-color="#2879ff"/></linearGradient></defs><path fill="url(#mobileLogoGradient)" d="M3 5 24 18 45 5v38L32 35V24l-8 5-8-5v11L3 43z"/></svg><span>MEMENTO</span></div><button class="icon-button mobile-add" id="mobileAdd" aria-label="Novo projeto"><span data-icon="plus"></span></button></div>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <main class="main-content" id="mainContent">
+      <header class="page-header">
+        <div class="header-copy"><div class="breadcrumb"><span data-icon="home"></span><span>/</span><span id="breadcrumbLabel">Visão geral</span></div><div class="eyebrow">ACOMPANHAMENTO <span></span></div><h1 id="pageTitle">Central de projetos</h1><p id="pageDescription">Das ideias aos projetos em andamento.</p></div>
+        <button class="primary-button top-add" id="newProject"><span data-icon="plus"></span> Novo projeto</button>
+      </header>
+      <div id="viewContent" aria-live="polite"></div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
